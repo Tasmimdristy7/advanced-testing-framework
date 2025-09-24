@@ -1,0 +1,61 @@
+# Advanced Testing Framework Configuration
+
+# Parallel execution settings
+parallel:
+  enabled: false
+  workers: 4
+  strategy: "thread"  # thread, process, async
+
+# Test execution settings
+test:
+  timeout: 30.0
+  stop_on_failure: false
+  patterns:
+    - "test_*.py"
+    - "*_test.py"
+  markers:
+    unit: "Unit tests"
+    integration: "Integration tests"
+    slow: "Slow running tests"
+    api: "API tests"
+    database: "Database tests"
+    web: "Web tests"
+
+# Reporting settings
+reporting:
+  format: "rich"  # rich, json, xml, html
+  output: "console"  # console, file, both
+  verbosity: 1
+  show_progress: true
+  show_timing: true
+  show_coverage: false
+
+# Coverage settings
+coverage:
+  enabled: false
+  threshold: 80.0
+  source_dirs:
+    - "src"
+    - "lib"
+  exclude_patterns:
+    - "*/test*"
+    - "*/tests/*"
+    - "*/__pycache__/*"
+    - "*/venv/*"
+    - "*/env/*"
+  output_file: "coverage.json"
+
+# Database settings
+database:
+  url: null  # Set to your database URL
+  echo: false
+  pool_size: 5
+  max_overflow: 10
+
+# Web testing settings
+web:
+  browser: "chrome"  # chrome, firefox, safari, edge
+  headless: false
+  implicit_wait: 10
+  window_size: [1920, 1080]
+  screenshot_dir: "screenshots"
